@@ -5,6 +5,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import { config, UPLOAD_DIR, CLIENT_DIST } from './config.js';
 import { seedIfEmpty } from './db/seed.js';
+import { db } from './db/index.js';
 import { requireAuth } from './middleware/auth.js';
 import { HttpError } from './lib/util.js';
 import authRoutes from './routes/auth.js';
@@ -79,7 +80,18 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ error: status >= 500 && config.isProd ? 'Server error' : err.message, details: err.details });
 });
 
-app.listen(config.port, () => {
+const server = app.listen(config.port, () => {
   console.log(`\n  ✔ Onyx CMS API  → http://localhost:${config.port}`);
   if (hasClientBuild()) console.log(`  ✔ Website      → http://localhost:${config.port}`);
 });
+
+// Hosting platforms stop containers with SIGTERM: finish open requests and close SQLite cleanly.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.once(signal, () => {
+    server.close(() => {
+      db.close();
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 8000).unref();
+  });
+}

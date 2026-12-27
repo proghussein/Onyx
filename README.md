@@ -65,6 +65,25 @@ In production Node serves the site, admin and API from one port, injects SEO met
 
 The free instance sleeps after 15 idle minutes and its disk is reset on every restart: the demo content and accounts are re-created from the environment variables, and admin edits are not kept. For persistence use a paid plan with a disk and set `DATA_DIR` / `UPLOAD_DIR` to it.
 
+### النشر على RunXBuild · Deploy to RunXBuild (Docker)
+
+المشروع فيه `Dockerfile` جاهز (Node 24)، بيبني الواجهة ويشغّل السيرفر على المنفذ `8080`، وبيحفظ قاعدة البيانات والصور في `/data`.
+
+1. ارفع المشروع على GitHub.
+2. في [لوحة RunXBuild](https://dashboard.runxbuild.com): **Web Service** جديد → اربط GitHub واختار المستودع → نوع الخدمة **Docker**.
+3. فعّل **Persistent Storage** (بيتركّب على `/data`) عشان التعديلات والصور تفضل بعد إعادة التشغيل.
+4. متغيرات البيئة:
+
+   | المتغير | القيمة |
+   |---|---|
+   | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | حساب المدير (إلزامي، كلمة مرور قوية) |
+   | `EDITOR_EMAIL` / `EDITOR_PASSWORD` | حساب محرر للعميل (اختياري) |
+   | `JWT_SECRET` | نص عشوائي طويل |
+   | `SITE_URL` | رابط الموقع بعد أول نشر (لـ sitemap وروابط المشاركة) |
+
+بدون Persistent Storage الموقع بيشتغل، بس بيرجع للمحتوى التجريبي مع كل إعادة تشغيل.
+Without persistent storage the site still runs, but resets to the demo content on every restart.
+
 ### إعادة ضبط المحتوى · Reset demo content
 
 ```bash
