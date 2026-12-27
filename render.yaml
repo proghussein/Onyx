@@ -1,0 +1,29 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Free plan: the service sleeps after 15 min without visits and its disk is reset on every
+# restart, so the demo content is re-created and edits made in the admin are not kept.
+services:
+  - type: web
+    name: onyx-world-cms
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: JWT_SECRET
+        generateValue: true
+      # Asked for when the Blueprint is created (not stored in the repository)
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: EDITOR_EMAIL
+        sync: false
+      - key: EDITOR_PASSWORD
+        sync: false

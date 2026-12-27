@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Theme tokens are CSS variables so the client can change colors/fonts from Settings at runtime. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-body: var(--body-text);
+  --font-heading: var(--font-h);
+  --font-body: var(--font-b);
+  --radius-cms: var(--radius);
+}
+
+@theme {
+  --animate-kenburns: kenburns 9s ease-out both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  @keyframes kenburns {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+:root {
+  --brand: #b08d57;
+  --ink: #161412;
+  --cream: #f6f3ee;
+  --body-text: #2a2622;
+  --font-h: "Playfair Display", serif;
+  --font-b: "Inter", "Cairo", sans-serif;
+  --radius: 10px;
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---------- Public site ---------- */
+.site { font-family: var(--font-b); color: var(--body-text); background: #fff; }
+.site h1, .site h2, .site h3, .site h4 { font-family: var(--font-h); }
+[dir="rtl"] .site h1, [dir="rtl"] .site h2, [dir="rtl"] .site h3 { line-height: 1.35; letter-spacing: 0; }
+[dir="rtl"] .eyebrow { letter-spacing: 0.02em; }
+
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.reveal-fade { transform: none; }
+.reveal.reveal-zoom { transform: scale(0.96); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-kenburns, .animate-fade-up { animation: none; }
+}
+
+.prose-cms { max-width: none; color: inherit; }
+.prose-cms :where(h2, h3, h4, strong, a, blockquote) { color: inherit; }
+.prose-cms :where(a) { color: var(--brand); }
+.prose-cms :where(ul > li)::marker { color: var(--brand); }
+[dir="rtl"] .prose-cms :where(blockquote) { border-inline-start-width: 4px; border-left-width: 0; padding-inline-start: 1em; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ---------- Admin ---------- */
+.admin { font-family: "Inter", "Cairo", system-ui, sans-serif; }
+[dir="rtl"] .admin { font-family: "Cairo", "Inter", system-ui, sans-serif; }
+.admin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-scroll::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 8px; }
+
+/* Rich text editor */
+.tiptap { outline: none; min-height: 140px; }
+.tiptap p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: inline-start; color: #a1a1aa; pointer-events: none; height: 0; }
+
+/* Builder edit-mode outlines */
+.cms-block { position: relative; }
+.cms-block-edit { cursor: pointer; }
+.cms-block-edit::after { content: ""; position: absolute; inset: 0; pointer-events: none; outline: 2px solid transparent; outline-offset: -2px; transition: outline-color 0.15s; z-index: 30; }
+.cms-block-edit:hover::after { outline-color: rgba(59, 130, 246, 0.55); }
+.cms-block-selected::after { outline-color: #3b82f6 !important; outline-width: 3px; }
+.cms-block-hidden { opacity: 0.35; filter: grayscale(1); }
