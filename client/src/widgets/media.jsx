@@ -120,12 +120,12 @@ const map = {
   category: 'media',
   style: { container: 'full', paddingTop: 'none', paddingBottom: 'none', animation: 'none' },
   fields: [
-    f.plain('address', L('العنوان (بحث تلقائي)', 'Address (auto search)'), { placeholder: 'Shaq El Thoban, Cairo' }),
+    f.plain('address', L('العنوان (بحث تلقائي)', 'Address (auto search)'), { placeholder: 'Al Rai, Kuwait' }),
     f.plain('embedUrl', L('أو رابط تضمين جوجل', 'Or Google embed URL')),
     f.number('height', L('الارتفاع (px)', 'Height (px)'), { min: 200, max: 900 }),
     f.bool('grayscale', L('أبيض وأسود', 'Grayscale')),
   ],
-  defaults: () => ({ address: 'Shaq El Thoban, Cairo, Egypt', embedUrl: '', height: 450, grayscale: true }),
+  defaults: () => ({ address: 'Al Rai Industrial Area, Kuwait', embedUrl: '', height: 450, grayscale: true }),
   Component: MapW,
 };
 

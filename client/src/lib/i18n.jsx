@@ -4,8 +4,8 @@ import { strings } from './strings.js';
 /** Add a language here (and its strings) to make the whole CMS support it. */
 export const LANGS = ['ar', 'en'];
 export const LANG_META = {
-  ar: { label: 'العربية', short: 'ع', dir: 'rtl', locale: 'ar-EG' },
-  en: { label: 'English', short: 'EN', dir: 'ltr', locale: 'en-US' },
+  ar: { label: 'العربية', short: 'ع', dir: 'rtl', locale: 'ar-KW' },
+  en: { label: 'English', short: 'EN', dir: 'ltr', locale: 'en-GB' },
 };
 export const DEFAULT_LANG = 'ar';
 export const isLang = (l) => LANGS.includes(l);
